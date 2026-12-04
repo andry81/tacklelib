@@ -1,3 +1,6 @@
+2026.11.26:
+* changed: *.bat: check the delayed expansion disable in key scripts
+
 2026.10.11:
 * changed: README.md: disable `tokei` badge because of almost always empty or invalid
 
