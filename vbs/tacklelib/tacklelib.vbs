@@ -83,7 +83,7 @@ End Function
 Sub PrintLine(str)
   On Error Resume Next
   WScript.stdout.Write str & vbCrLf
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stdout.Write FixStrToPrint(str) & vbCrLf
   End If
   On Error Goto 0
@@ -92,7 +92,7 @@ End Sub
 Sub Print(str)
   On Error Resume Next
   WScript.stdout.Write str
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stdout.Write FixStrToPrint(str)
   End If
   On Error Goto 0
@@ -101,7 +101,7 @@ End Sub
 Sub PrintErrorLine(str)
   On Error Resume Next
   WScript.stderr.Write str & vbCrLf
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stderr.Write FixStrToPrint(str) & vbCrLf
   End If
   On Error Goto 0
@@ -110,7 +110,7 @@ End Sub
 Sub PrintError(str)
   On Error Resume Next
   WScript.stderr.Write str
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stderr.Write FixStrToPrint(str)
   End If
   On Error Goto 0
@@ -121,9 +121,9 @@ End Sub
 Sub PrintOrEchoLine(str)
   On Error Resume Next
   WScript.stdout.Write str & vbCrLf
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stdout.Write FixStrToPrint(str) & vbCrLf
-  ElseIf err = &h80070006& Then
+  ElseIf Err = &h80070006& Then
     WScript.Echo str
   End If
   On Error Goto 0
@@ -132,9 +132,9 @@ End Sub
 Sub PrintOrEcho(str)
   On Error Resume Next
   WScript.stdout.Write str
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stdout.Write FixStrToPrint(str)
-  ElseIf err = &h80070006& Then
+  ElseIf Err = &h80070006& Then
     WScript.Echo str
   End If
   On Error Goto 0
@@ -143,9 +143,9 @@ End Sub
 Sub PrintOrEchoErrorLine(str)
   On Error Resume Next
   WScript.stderr.Write str & vbCrLf
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stderr.Write FixStrToPrint(str) & vbCrLf
-  ElseIf err = &h80070006& Then
+  ElseIf Err = &h80070006& Then
     WScript.Echo str
   End If
   On Error Goto 0
@@ -154,9 +154,9 @@ End Sub
 Sub PrintOrEchoError(str)
   On Error Resume Next
   WScript.stderr.Write str
-  If err = 5 Then ' Access is denied
+  If Err = 5 Then ' Access is denied
     WScript.stderr.Write FixStrToPrint(str)
-  ElseIf err = &h80070006& Then
+  ElseIf Err = &h80070006& Then
     WScript.Echo str
   End If
   On Error Goto 0
@@ -173,7 +173,7 @@ Sub PrintLineArr(arr, do_trim_lines)
           line_str = arr(i)
     End If
     WScript.stdout.Write arr(i) & vbCrLf
-    If err = 5 Then ' Access is denied
+    If Err = 5 Then ' Access is denied
       WScript.stdout.Write FixStrToPrint(arr(i)) & vbCrLf
     End If
   Next
@@ -194,7 +194,7 @@ Sub PrintArr(arr, separator_str, do_trim_lines)
           WScript.stdout.Write separator_str
     End If
     WScript.stdout.Write arr(i)
-    If err = 5 Then ' Access is denied
+    If Err = 5 Then ' Access is denied
       WScript.stdout.Write FixStrToPrint(arr(i))
     End If
   Next
