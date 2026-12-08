@@ -12,6 +12,9 @@ set "TACKLELIB_PROJECT_ROOT_INIT0_DIR=%~dp0"
 rem cast to integer
 set /A NEST_LVL+=0
 
+rem Initialize with verbose
+if defined INIT_VERBOSE set /A INIT_VERBOSE+=0
+
 rem Do not make a file or a directory
 if defined NO_GEN set /A NO_GEN+=0
 
@@ -39,11 +42,15 @@ rem retarget externals of an external project
 
 call "%%~dp0canonical_path_if_ndef.bat" CONTOOLS_PROJECT_EXTERNALS_ROOT        "%%TACKLELIB_PROJECT_EXTERNALS_ROOT%%"
 
-rem init external projects
+rem init immediate external projects
 
 if exist "%TACKLELIB_PROJECT_EXTERNALS_ROOT%/contools/__init__/__init__.bat" (
-  call "%%TACKLELIB_PROJECT_EXTERNALS_ROOT%%/contools/__init__/__init__.bat" %%* || exit /b
+  call "%%TACKLELIB_PROJECT_EXTERNALS_ROOT%%/contools/__init__/__init__.bat" -no_load_user_config || exit /b
 )
+
+rem init external projects
+
+rem ...
 
 if %NO_GEN%0 EQU 0 (
   call "%%CONTOOLS_BUILD_TOOLS_ROOT%%/mkdir_if_notexist.bat" "%%TACKLELIB_PROJECT_OUTPUT_CONFIG_ROOT%%" || exit /b
@@ -52,7 +59,7 @@ if %NO_GEN%0 EQU 0 (
 if not defined LOAD_CONFIG_VERBOSE if %INIT_VERBOSE%0 NEQ 0 set LOAD_CONFIG_VERBOSE=1
 
 if %NO_GEN%0 EQU 0 (
-  call "%%CONTOOLS_BUILD_TOOLS_ROOT%%/load_config_dir.bat" -+ -gen_user_config %%* -- "%%TACKLELIB_PROJECT_INPUT_CONFIG_ROOT%%" "%%TACKLELIB_PROJECT_OUTPUT_CONFIG_ROOT%%" || exit /b
+  call "%%CONTOOLS_BUILD_TOOLS_ROOT%%/load_config_dir.bat" -+ %%* -gen_user_config -- "%%TACKLELIB_PROJECT_INPUT_CONFIG_ROOT%%" "%%TACKLELIB_PROJECT_OUTPUT_CONFIG_ROOT%%" || exit /b
 ) else call "%%CONTOOLS_BUILD_TOOLS_ROOT%%/load_config_dir.bat" -+ %%* -- "%%TACKLELIB_PROJECT_INPUT_CONFIG_ROOT%%" "%%TACKLELIB_PROJECT_OUTPUT_CONFIG_ROOT%%" || exit /b
 
 if %NO_GEN%0 EQU 0 (

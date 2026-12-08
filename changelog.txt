@@ -1,3 +1,6 @@
+2026.12.08:
+* changed: __init__.bat, _config: sync with `contools` project initialization
+
 2026.12.04:
 * changed: *.vbs: canonical formatting
 
